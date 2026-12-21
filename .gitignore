@@ -1,0 +1,11 @@
+build/
+build-*/
+data/
+*.db
+*.db-wal
+*.db-shm
+CMakeLists.txt.user
+.qtcreator/
+.vscode/
+.idea/
+AttendanceTracker.app/

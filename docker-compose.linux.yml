@@ -1,0 +1,8 @@
+# Linux: окно выводится через сокет X11 хоста, сеть контейнеру не нужна.
+services:
+  app:
+    network_mode: none
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro

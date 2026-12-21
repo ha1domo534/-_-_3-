@@ -1,0 +1,25 @@
+# Общая часть для всех ОС. Способ вывода окна задаётся дополнительным файлом:
+#   Linux:   docker-compose.linux.yml   (сокет X11, контейнер без сети)
+#   macOS:   docker-compose.macos.yml   (XQuartz по TCP)
+#   Windows: docker-compose.windows.yml (VcXsrv по TCP)
+# Запуск — скриптами из каталога scripts.
+services:
+  app:
+    build: .
+    image: nstu/attendance-tracker:1.0
+    # Процесс в контейнере работает от имени пользователя хоста:
+    # файлы базы в ./data принадлежат ему.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      ATTENDANCE_DEMO_DATA: ${ATTENDANCE_DEMO_DATA:-0}
+      # Служебный каталог Qt внутри записываемого tmpfs (корень только для чтения).
+      XDG_RUNTIME_DIR: /home/app/.runtime
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /home/app:uid=${HOST_UID:-1000},gid=${HOST_GID:-1000}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
